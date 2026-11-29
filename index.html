@@ -41,7 +41,7 @@ footer{text-align:center;color:#63739f;font-size:11px;padding:12px 0 2px}
 </main>
 <script>
 /* Cloudflare Worker publish করার পর নিচের ঠিকানাটি নিজের Worker URL দিয়ে বদলাতে হবে। */
-const API_URL = "PASTE_YOUR_WORKER_URL_HERE";
+const API_URL = "PASTE_YOUR_WORKER_URL_HERE";https://red-moon-803b.alvissrr9685.workers.dev/api/chat
 const chat=document.getElementById("chat"),entry=document.getElementById("entry"),mic=document.getElementById("mic"),hint=document.getElementById("hint"),statusEl=document.getElementById("status");
 const history=[];let voiceOn=true,busy=false;
 function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
