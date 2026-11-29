@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1c">
+<title>RX AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 12%,#18265a 0,#0b1023 38%,#070a14 78%);color:#f4f6ff;font-family:system-ui,sans-serif;min-height:100vh}.app{max-width:560px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px 16px 22px}header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px}.brand{font-size:22px;font-weight:850;letter-spacing:1px}.brand span{color:#7e9cff}.status{font-size:12px;color:#9db4ff;border:1px solid #293a75;padding:6px 10px;border-radius:30px}.hero{text-align:center;padding:24px 0 20px}.orb{width:142px;height:142px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b5d8ff 0,#5e8cff 16%,#2936a5 42%,#11183e 70%);box-shadow:0 0 28px #547dff88,0 0 75px #374bff55,inset 0 0 24px #d8e8ff66;position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #7899ff88}.orb:after{inset:-17px;border-color:#7899ff33}.orb b{font-size:36px;letter-spacing:2px}h1{font-size:25px;margin:0 0 5px}.sub{color:#aab5d8;font-size:13px}.chat{flex:1;min-height:170px;border:1px solid #26345e;background:#0b1225aa;border-radius:20px;padding:14px;overflow:auto;margin:12px 0}.msg{max-width:88%;padding:11px 13px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.55;white-space:pre-wrap}.bot{background:#18264a;border:1px solid #2d417b}.user{background:#344b9a;margin-left:auto}.controls{display:flex;gap:9px}.textin{flex:1;min-width:0;background:#101a34;border:1px solid #304477;border-radius:14px;padding:13px;color:white;font-size:14px;outline:none}button{border:0;color:white;font-weight:700;cursor:pointer}.send{background:#4268e8;border-radius:14px;padding:0 17px}.microw{display:flex;justify-content:center;align-items:center;gap:12px;padding:15px 0 7px}.mic{width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#628cff,#354bd0);font-size:25px}.mic.listening{background:linear-gradient(145deg,#ff7a8a,#c42d65)}.small{background:#182344;border:1px solid #2c3c6c;border-radius:12px;padding:10px 13px;font-size:12px}.hint{text-align:center;color:#8998c4;font-size:11px;line-height:1.5}footer{text-align:center;color:#63739f;font-size:11px;padding-top:15px}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand">👑 RX <span>AI</span></div><div class="status">● Voice assistant</div></header>
+<section class="hero"><div class="orb"><b>RX</b></div><h1>আসসালামু আলাইকুম!</h1><div class="sub">আমি RX AI — তোর বাংলা ভয়েস অ্যাসিস্ট্যান্ট</div></section>
+<section class="chat" id="chat" aria-live="polite"><div class="msg bot">স্বাগতম! নিচে লিখে বা মাইক্রোফোনে কথা বলে শুরু কর।</div></section>
+<div class="controls"><input class="textin" id="entry" placeholder="এখানে লিখে পাঠা..." autocomplete="off"><button class="send" id="send">পাঠাও</button></div>
+<div class="microw"><button class="mic" id="mic">🎙️</button><button class="small" id="speak">🔊 ভয়েস চালু</button></div>
+<div class="hint" id="hint">মাইক্রোফোনে চাপ দিয়ে কথা বল। AI মডেল সংযোগ পরের ধাপে যোগ হবে।</div><footer>RX AI • Made for Roman</footer>
+</div>
+<script>
+const chat=document.getElementById('chat'),entry=document.getElementById('entry'),mic=document.getElementById('mic'),hint=document.getElementById('hint');let voiceOn=true;
+function add(t,w){const d=document.createElement('div');d.className='msg '+w;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function send(){let t=entry.value.trim();if(!t)return;add(t,'user');entry.value='';add('তোর মেসেজ পেয়েছি। আসল AI সংযোগ পরের ধাপে যোগ করব।','bot')}
+document.getElementById('send').onclick=send;entry.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.getElementById('speak').onclick=()=>{voiceOn=!voiceOn;document.getElementById('speak').textContent=voiceOn?'🔊 ভয়েস চালু':'🔇 ভয়েস বন্ধ'};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){let r=new SR();r.lang='bn-BD';r.interimResults=false;r.onstart=()=>{mic.classList.add('listening');hint.textContent='শুনছি... কথা বল।'};r.onend=()=>{mic.classList.remove('listening');hint.textContent='আবার কথা বলতে মাইক্রোফোনে চাপ দে।'};r.onerror=()=>{mic.classList.remove('listening');hint.textContent='ভয়েস কাজ করেনি। Chrome-এ মাইক্রোফোন অনুমতি পরীক্ষা কর।'};r.onresult=e=>{entry.value=e.results[0][0].transcript;send()};mic.onclick=()=>{try{r.start()}catch(e){hint.textContent='একটু অপেক্ষা করে আবার চাপ দে।'}}}
+else{mic.onclick=()=>hint.textContent='এই ব্রাউজারে ভয়েস ইনপুট নেই। Chrome-এ চেষ্টা কর।'}
+</script></body></html>
